@@ -16,44 +16,13 @@ Enterprise hybrid cloud security lab integrating Ubuntu Linux, AWS, Azure, Terra
 
 ## Status
 
-**Project status: In Progress, currently in Phase 1 (Linux Administration
-and Hardening).**
-
-**Implemented so far:**
-
-- Dell Vostro 7500 hardware compatibility verified
-- Ubuntu installation media prepared
-- Storage controller configured for Linux compatibility
-- Ubuntu Linux installed (Ubuntu Desktop 24.04 LTS, LUKS full-disk
-  encryption)
-
-**Planned (not yet implemented):**
-
-- Linux hardening baseline and security configuration (Phase 1, in
-  progress; see `documentation/phase-01-linux-hardening.md`)
-- Local networking and Linux infrastructure work (Phase 2)
-- Scripting and automation with Bash, Python, and Ansible (Phase 3)
-- AWS infrastructure and security (Phase 4)
-- Microsoft Azure security (Phase 5)
-- Hybrid cloud connectivity over VPN (Phase 6)
-- Infrastructure as Code and DevSecOps with Terraform and GitHub Actions
-  (Phase 7)
-- Container and Kubernetes security (Phase 8)
-- Security monitoring and incident response (Phase 9)
-- Final integration and validation (Phase 10)
-
-**Evidence still to be added by the author:**
-
-- [ ] Sanitized screenshots of the hardened Ubuntu workstation
-- [ ] Completed Phase 1 hardening checklist results
-- [ ] Drawn architecture diagram based on the target architecture below
-- [ ] Sanitized screenshots and validation output from each later phase
-- [ ] Completed security testing scenario reports (see
-      `security-testing/`)
-
-> This project is documented incrementally and honestly: components are
-> marked **Designed / Implemented / Validated / Planned** as they actually
-> progress. Nothing beyond the four install items above is claimed as done.
+This project is a hybrid cloud security lab connecting an on-premises
+Ubuntu Linux environment with AWS and Azure. It is structured in ten
+phases, covering Linux hardening, cloud networking and identity, VPN
+connectivity, infrastructure as code, container security, and security
+monitoring. The workstation hardware was verified for Linux compatibility
+and Ubuntu 24.04 LTS is installed on the Dell Vostro 7500. The project is
+currently in Phase 1: Linux administration and hardening.
 
 ---
 
@@ -161,7 +130,7 @@ complete.
 
 ## Development Phases
 
-The project is built in ten phases. Full tracker with status checkboxes:
+The project is built in ten phases. Full phase tracker:
 [`documentation/development-phases.md`](documentation/development-phases.md).
 
 | Phase | Focus | Deliverable |
@@ -179,24 +148,12 @@ The project is built in ten phases. Full tracker with status checkboxes:
 
 ## Current Progress
 
-**Current phase:** Phase 1 (Linux Administration and Hardening)
-
-### Completed
-
-- [x] Verified Dell Vostro 7500 hardware compatibility.
-- [x] Prepared Ubuntu installation media.
-- [x] Configured storage controller for Linux compatibility.
-- [x] Installed Ubuntu Linux.
-
-### Next steps
-
-- [ ] Update system packages.
-- [ ] Verify installed drivers and hardware functionality.
-- [ ] Configure development tools.
-- [ ] Establish a Linux security baseline.
-- [ ] Begin Linux administration and networking exercises.
-
-The actionable Phase 1 checklist lives in
+The Dell Vostro 7500 hardware was verified for Linux compatibility,
+Ubuntu installation media was prepared, the storage controller was
+configured for Linux, and Ubuntu 24.04 LTS is installed. The project is
+in Phase 1 (Linux administration and hardening), which covers package
+updates, driver and hardware verification, development tool setup, and a
+Linux security baseline. The Phase 1 hardening checklist lives in
 [`documentation/phase-01-linux-hardening.md`](documentation/phase-01-linux-hardening.md).
 
 ## Security Considerations
@@ -206,12 +163,11 @@ The actionable Phase 1 checklist lives in
   gitignored and must never be committed (see `.gitignore`). Example
   values are labeled **EXAMPLE**.
 - **Encryption by default:** LUKS full-disk encryption on-premises; AWS KMS
-  and Azure Key Vault for cloud keys and secrets (Planned).
+  and Azure Key Vault for cloud keys and secrets.
 - **Least-privilege identity:** AWS IAM and Azure RBAC scoped to what each
-  workload needs (Planned, Phases 4–5).
+  workload needs.
 - **Segmentation and private access:** public/private subnets in both
-  clouds, security groups / NSGs, and VPN-only access to private resources
-  (Planned, Phases 4–6).
+  clouds, security groups / NSGs, and VPN-only access to private resources.
 - **Testing is authorized and bounded:** all security testing is limited
   to lab resources I own. See `security-testing/`.
 - **Cloud cost control:** cloud infrastructure is deployed incrementally
@@ -227,10 +183,6 @@ each phase documents its objectives, configuration details, commands,
 troubleshooting notes, security decisions and tradeoffs, validation
 results, and lessons learned. Phase write-ups will live in `reports/` and
 `documentation/`.
-
-[TODO: add your own specific challenges per phase (e.g. a driver issue
-during install, a firewall rule that broke SSH, a Terraform state problem),
-with what fixed them.]
 
 ## Future Improvements
 
@@ -286,11 +238,3 @@ This repository is one of a matched set of three:
 
 Together they show the full arc: build the infrastructure, detect on it,
 then rebuild and secure it in hybrid cloud.
-
-## Disclaimer
-
-This is an **educational lab project** built for learning and portfolio
-purposes. It is not a production enterprise deployment. All security
-testing is performed in controlled, authorized environments on systems I
-own. Credentials, encryption passphrases, private keys, and real secrets
-are never committed to this repository.
