@@ -130,8 +130,7 @@ complete.
 
 ## Development Phases
 
-The project is built in ten phases. Full phase tracker:
-[`documentation/development-phases.md`](documentation/development-phases.md).
+The project is built in ten phases. [Planned phases](docs/whats-next.md).
 
 | Phase | Focus | Deliverable |
 | ----- | ----- | ----------- |
@@ -153,14 +152,13 @@ Ubuntu installation media was prepared, the storage controller was
 configured for Linux, and Ubuntu 24.04 LTS is installed. The project is
 in Phase 1 (Linux administration and hardening), which covers package
 updates, driver and hardware verification, development tool setup, and a
-Linux security baseline. The Phase 1 hardening checklist lives in
-[`documentation/phase-01-linux-hardening.md`](documentation/phase-01-linux-hardening.md).
+Linux security baseline. [Phase 1 evidence checklist](docs/phase-1-checklist.md).
 
 ## Security Considerations
 
 - **Secrets never enter this repo:** credentials, encryption passphrases,
   private keys, real cloud keys, and Terraform state/variable files are
-  gitignored and must never be committed (see `.gitignore`). Example
+  gitignored and must never be committed (missing file — `[ADD .gitignore]`). Example
   values are labeled **EXAMPLE**.
 - **Encryption by default:** LUKS full-disk encryption on-premises; AWS KMS
   and Azure Key Vault for cloud keys and secrets.
@@ -169,7 +167,7 @@ Linux security baseline. The Phase 1 hardening checklist lives in
 - **Segmentation and private access:** public/private subnets in both
   clouds, security groups / NSGs, and VPN-only access to private resources.
 - **Testing is authorized and bounded:** all security testing is limited
-  to lab resources I own. See `security-testing/`.
+  to lab resources I own. [PLANNED — `security-testing/`].
 - **Cloud cost control:** cloud infrastructure is deployed incrementally
   to control expenses. Resource budgets, usage alerts, small test
   environments, and teardown procedures are used where appropriate; AWS
@@ -197,27 +195,15 @@ Beyond the ten planned phases:
 ## Repository Structure
 
 ```
-hybrid-cloud-security-engineering/
+enterprise-hybrid-cloud-security-engineering-lab/
 ├── README.md
-├── PORTFOLIO_NOTES.md
-├── LICENSE
-├── architecture/        (target architecture and diagrams)
-├── documentation/       (phase tracker, hardening baseline, phase docs)
-├── linux/               (Linux administration and hardening, Phase 1)
-├── networking/          (local networking and traffic analysis, Phase 2)
-├── aws/                 (AWS infrastructure and security, Phase 4)
-├── azure/               (Azure security, Phase 5)
-├── terraform/           (Infrastructure as Code, Phase 7)
-├── ansible/             (configuration automation, Phase 3)
-├── docker/              (container work, Phase 8)
-├── kubernetes/          (Kubernetes security, Phase 8)
-├── automation/          (Python / Bash scripts, Phase 3)
-├── monitoring/          (logging, Wazuh, cloud monitoring, Phase 9)
-├── security-testing/    (controlled security test scenarios)
-├── incident-response/   (investigation and remediation docs, Phase 9)
-├── screenshots/         (sanitized screenshots and evidence)
-├── reports/             (phase reports and lessons learned)
-└── FINISHING_CHECKLIST.md
+├── docs/
+│   ├── phase-1-checklist.md
+│   └── whats-next.md
+└── site/
+    ├── index.html
+    ├── styles.css
+    └── script.js
 ```
 
 ## Related Project
@@ -225,14 +211,14 @@ hybrid-cloud-security-engineering/
 This repository is one of a matched set of three:
 
 - **Repo 1: Enterprise Network & Cloud Security Architecture**
-  ([enterprise-network-cloud-security-lab](https://github.com/ibrahimalborno/enterprise-network-cloud-security-lab)): builds and secures
+  `[ADD REPO 1 URL]`: builds and secures
   on-prem-style infrastructure (segmentation, firewall policy, VPN, cloud
   networking).
 - **Repo 2: Cyber Defense & SOC Detection Engineering Platform**
-  ([soc-detection-engineering-lab](https://github.com/ibrahimalborno/soc-detection-engineering-lab)): monitors and defends that kind of
+  ([cyber-defense-soc-detection-engineering-platform](https://github.com/ibrahimalborno/cyber-defense-soc-detection-engineering-platform)): monitors and defends that kind of
   infrastructure (SIEM monitoring, IDS detection, incident response).
 - **Repo 3: this repo, Enterprise Hybrid Cloud Security Engineering Lab**
-  ([hybrid-cloud-security-engineering](https://github.com/ibrahimalborno/hybrid-cloud-security-engineering)): extends the same approach into
+  ([enterprise-hybrid-cloud-security-engineering-lab](./README.md)): extends the same approach into
   hybrid AWS + Azure cloud with IaC and DevSecOps (Terraform, Ansible,
   GitHub Actions), the flagship of the set.
 
